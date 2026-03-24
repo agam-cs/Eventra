@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Eventra | Contact</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <script>
+    try {
+      const savedTheme = localStorage.getItem("eventra_theme");
+      if (savedTheme === "dark" || savedTheme === "light") {
+        document.documentElement.setAttribute("data-theme", savedTheme);
+      } else {
+        document.documentElement.setAttribute("data-theme", "light");
+      }
+    } catch (_) {
+    }
+  </script>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&amp;family=DM+Sans:wght@300;400;500;600;700&amp;family=Fraunces:wght@400;600;700&amp;family=Inter:wght@400;500;600;700;800&amp;family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&amp;display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css?v=20260325-08">
+</head>
+
+<body data-page="contact">
+  <nav class="navbar-shell" data-navbar>
+    <div class="container nav-inner">
+      <a class="brand-mark" href="index.html">Even<span>tra</span></a>
+      <div class="nav-actions">
+        <div class="nav-points" data-nav-points>0 pts</div>
+        <button class="theme-toggle" type="button" data-theme-toggle aria-label="Toggle theme">
+          <span class="theme-icon" data-theme-icon>☀</span>
+          <span class="theme-label" data-theme-label>Light</span>
+        </button>
+        <a class="nav-profile-link" data-page-link="profile" href="profile.html" aria-label="Open profile">
+          <span aria-hidden="true">👤</span>
+        </a>
+        <button class="navbar-toggler" type="button" aria-label="Menu">☰</button>
+      </div>
+      <ul class="navbar-nav">
+        <li><a class="nav-link" data-page-link="home" href="index.html">Home</a></li>
+        <li><a class="nav-link" data-page-link="workflow" href="workflow.html">Workflow</a></li>
+        <li><a class="nav-link" data-page-link="features" href="features.html">Features</a></li>
+        <li class="nav-mega" data-nav-mega>
+          <a class="nav-link" data-page-link="tracker" href="tracker.html">Tracker</a>
+          <button class="nav-mega-toggle" type="button" data-nav-mega-toggle aria-label="Tracker shortcuts">▾</button>
+          <div class="nav-mega-panel">
+            <a class="nav-mega-link" href="tracker.html" data-nav-shortcut="today">Today board</a>
+            <a class="nav-mega-link" href="tracker.html" data-nav-shortcut="upcoming">Upcoming queue</a>
+            <a class="nav-mega-link" href="tracker.html" data-nav-shortcut="event">Quick add event</a>
+            <a class="nav-mega-link" href="tracker.html" data-nav-shortcut="note">Quick add note</a>
+          </div>
+        </li>
+        <li><a class="nav-link nav-pill" data-page-link="contact" href="contact.html">About</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main>
+    <section class="page-hero">
+      <div class="gradient-orb orb-2"></div>
+      <div class="container">
+        <div data-animate="left">
+          <span class="hero-chip">✉ Support</span>
+          <h1 class="hero-headline">Contact the Eventra team</h1>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-shell pt-0">
+      <div class="container" data-global-alert-slot></div>
+    </section>
+
+    <section class="section-shell pt-0">
+      <div class="container site-grid-2" style="align-items:start;">
+        <div class="form-shell" data-animate>
+          <p class="section-label">Message</p>
+          <h2 class="section-title" style="font-size:clamp(1.5rem,3vw,2.2rem);">Tell us what you need</h2>
+
+          <div class="d-none" data-form-feedback style="margin-top:.7rem;"></div>
+
+          <form data-contact-form style="margin-top:.8rem;display:grid;gap:.65rem;">
+            <div class="site-grid-2" style="gap:.65rem;">
+              <div><label class="form-label" for="name">Name</label><input id="name" name="name" class="form-control"
+                  required></div>
+              <div><label class="form-label" for="email">Email</label><input id="email" name="email" type="email"
+                  class="form-control" required></div>
+            </div>
+
+            <div class="site-grid-2" style="gap:.65rem;">
+              <div>
+                <label class="form-label" for="projectType">Project Type</label>
+                <select id="projectType" name="project_type" class="form-select" required>
+                  <option>Productivity App</option>
+                  <option>Student Planner</option>
+                  <option>Agency Dashboard</option>
+                  <option>Personal Workflow</option>
+                </select>
+              </div>
+              <div>
+                <label class="form-label" for="timeline">Timeline</label>
+                <select id="timeline" name="timeline" class="form-select" required>
+                  <option>Within 1 week</option>
+                  <option>Within 1 month</option>
+                  <option>Within 3 months</option>
+                </select>
+              </div>
+            </div>
+
+            <div>
+              <label class="form-label" for="notes">Notes</label>
+              <textarea id="notes" name="notes" class="form-control" rows="4"
+                placeholder="Describe must-have interactions" required></textarea>
+            </div>
+
+            <div style="display:flex;gap:.5rem;flex-wrap:wrap;">
+              <button type="submit" class="btn btn-soft btn-forest">Send Message</button>
+              <a href="features.html" class="btn btn-soft btn-outline-soft">View Features</a>
+            </div>
+          </form>
+        </div>
+
+        <div data-animate="right">
+          <div class="soft-card" style="margin-bottom:1rem;">
+            <p class="section-label">FAQ</p>
+            <details
+              style="border:1px solid var(--line);border-radius:10px;padding:.55rem .65rem;background:rgba(255,255,255,.03);">
+              <summary style="cursor:pointer;font-weight:600;">Is this framework-free?</summary>
+              <p class="section-copy" style="margin-top:.45rem;">Yes.</p>
+            </details>
+            <details
+              style="border:1px solid var(--line);border-radius:10px;padding:.55rem .65rem;background:rgba(255,255,255,.03);margin-top:.5rem;">
+              <summary style="cursor:pointer;font-weight:600;">Does data persist after reload?</summary>
+              <p class="section-copy" style="margin-top:.45rem;">Yes.</p>
+            </details>
+            <details
+              style="border:1px solid var(--line);border-radius:10px;padding:.55rem .65rem;background:rgba(255,255,255,.03);margin-top:.5rem;">
+              <summary style="cursor:pointer;font-weight:600;">Can I reduce animation?</summary>
+              <p class="section-copy" style="margin-top:.45rem;">Yes.</p>
+            </details>
+          </div>
+
+          <div class="callout-band">
+            <h3 class="section-title" style="font-size:1.5rem;margin-top:.3rem;">Begin with tracker and one focus category</h3>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="page-footer">
+    <div class="container" style="display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;">
+      <span>Eventra Focus OS</span>
+      <span>© <span data-year></span> Eventra.</span>
+    </div>
+  </footer>
+
+  <script src="js/main.js?v=20260325-08"></script>
+</body>
+
+</html>

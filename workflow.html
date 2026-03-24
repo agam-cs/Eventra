@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Eventra | Workflow</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <script>
+    try {
+      const savedTheme = localStorage.getItem("eventra_theme");
+      if (savedTheme === "dark" || savedTheme === "light") {
+        document.documentElement.setAttribute("data-theme", savedTheme);
+      } else {
+        document.documentElement.setAttribute("data-theme", "light");
+      }
+    } catch (_) {
+    }
+  </script>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&amp;family=DM+Sans:wght@300;400;500;600;700&amp;family=Fraunces:wght@400;600;700&amp;family=Inter:wght@400;500;600;700;800&amp;family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&amp;display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css?v=20260325-08">
+</head>
+
+<body data-page="workflow">
+  <nav class="navbar-shell" data-navbar>
+    <div class="container nav-inner">
+      <a class="brand-mark" href="index.html">Even<span>tra</span></a>
+      <div class="nav-actions">
+        <div class="nav-points" data-nav-points>0 pts</div>
+        <button class="theme-toggle" type="button" data-theme-toggle aria-label="Toggle theme">
+          <span class="theme-icon" data-theme-icon>☀</span>
+          <span class="theme-label" data-theme-label>Light</span>
+        </button>
+        <a class="nav-profile-link" data-page-link="profile" href="profile.html" aria-label="Open profile">
+          <span aria-hidden="true">👤</span>
+        </a>
+        <button class="navbar-toggler" type="button" aria-label="Menu">☰</button>
+      </div>
+      <ul class="navbar-nav">
+        <li><a class="nav-link" data-page-link="home" href="index.html">Home</a></li>
+        <li><a class="nav-link" data-page-link="workflow" href="workflow.html">Workflow</a></li>
+        <li><a class="nav-link" data-page-link="features" href="features.html">Features</a></li>
+        <li class="nav-mega" data-nav-mega>
+          <a class="nav-link" data-page-link="tracker" href="tracker.html">Tracker</a>
+          <button class="nav-mega-toggle" type="button" data-nav-mega-toggle aria-label="Tracker shortcuts">▾</button>
+          <div class="nav-mega-panel">
+            <a class="nav-mega-link" href="tracker.html" data-nav-shortcut="today">Today board</a>
+            <a class="nav-mega-link" href="tracker.html" data-nav-shortcut="upcoming">Upcoming queue</a>
+            <a class="nav-mega-link" href="tracker.html" data-nav-shortcut="event">Quick add event</a>
+            <a class="nav-mega-link" href="tracker.html" data-nav-shortcut="note">Quick add note</a>
+          </div>
+        </li>
+        <li><a class="nav-link nav-pill" data-page-link="contact" href="contact.html">About</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main>
+    <section class="page-hero">
+      <div class="gradient-orb orb-2"></div>
+      <div class="container">
+        <div data-animate="left">
+          <span class="hero-chip">🧭 Workflow</span>
+          <h1 class="hero-headline">Capture → Focus → Grow → Review</h1>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-shell pt-0">
+      <div class="container" data-global-alert-slot></div>
+    </section>
+
+    <section class="section-shell pt-0">
+      <div class="container" data-animate>
+        <div class="workflow-lab">
+          <p class="section-label">Flow Steps</p>
+          <h2 class="section-title" style="font-size:clamp(1.5rem,3vw,2.2rem);">Daily workflow map</h2>
+          <div class="flow-progress-track" style="margin-top:.9rem;">
+            <span class="flow-progress-fill" data-flow-progress></span>
+          </div>
+
+          <div class="site-grid-2" style="align-items:start;">
+            <div class="flow-step-list">
+              <button class="flow-step-btn active" type="button" data-flow-target="capture"><span
+                  class="flow-step-num">01</span><span class="flow-step-copy"><strong>Capture</strong></span></button>
+              <button class="flow-step-btn" type="button" data-flow-target="prioritize"><span
+                  class="flow-step-num">02</span><span class="flow-step-copy"><strong>Prioritize</strong></span></button>
+              <button class="flow-step-btn" type="button" data-flow-target="focus"><span
+                  class="flow-step-num">03</span><span class="flow-step-copy"><strong>Focus
+                    Session</strong></span></button>
+              <button class="flow-step-btn" type="button" data-flow-target="decay"><span
+                  class="flow-step-num">04</span><span class="flow-step-copy"><strong>Decay Logic</strong></span></button>
+            </div>
+
+            <div>
+              <article class="flow-panel active" data-flow-panel="capture">
+                <h3>Capture quickly</h3>
+                <div class="flow-chip-row"><span>Event form</span><span>Quick task add</span><span>Date notes</span>
+                </div>
+                <div class="flow-mini-grid">
+                  <div><strong>&lt;30s</strong></div>
+                  <div><strong>0 loss</strong></div>
+                  <div><strong>Single board</strong></div>
+                </div>
+              </article>
+
+              <article class="flow-panel" data-flow-panel="prioritize">
+                <h3>Prioritize by context</h3>
+                <div class="flow-chip-row"><span>Today view</span><span>Upcoming queue</span><span>Completed
+                    audit</span></div>
+                <div class="flow-mini-grid">
+                  <div><strong>Fast sort</strong></div>
+                  <div><strong>Low noise</strong></div>
+                  <div><strong>Searchable</strong></div>
+                </div>
+              </article>
+
+              <article class="flow-panel" data-flow-panel="focus">
+                <h3>Run sessions that produce growth</h3>
+                <div class="flow-chip-row"><span>Timer presets</span><span>Custom duration</span><span>Points
+                    engine</span></div>
+                <div class="flow-mini-grid">
+                  <div><strong>+Points</strong></div>
+                  <div><strong>Stage up</strong></div>
+                  <div><strong>Persistent</strong></div>
+                </div>
+              </article>
+
+              <article class="flow-panel" data-flow-panel="decay">
+                <h3>Handle neglect with real consequences</h3>
+                <div class="flow-chip-row"><span>24h dry</span><span>Escalating risk</span><span>7-day death</span>
+                </div>
+                <div class="flow-mini-grid">
+                  <div><strong>Visible</strong></div>
+                  <div><strong>Urgent</strong></div>
+                  <div><strong>Recoverable</strong></div>
+                </div>
+              </article>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-shell pt-0">
+      <div class="container">
+        <div class="site-grid-2" style="align-items:start;">
+          <div class="flow-control-card" data-animate="left">
+            <p class="section-label">Rules</p>
+            <h3 class="section-title" style="font-size:1.5rem;">Lifecycle constraints</h3>
+            <ul class="flow-rules" style="margin-top:.75rem;">
+              <li><strong>Complete session → gain points.</strong></li>
+              <li><strong>Miss one day → dry state starts.</strong></li>
+              <li><strong>Miss 7 days → plant dies.</strong></li>
+              <li><strong>Categories are isolated.</strong></li>
+            </ul>
+          </div>
+          <div class="focus-runtime-card" data-animate="right">
+            <p class="section-label">Live Snapshot</p>
+            <h3 class="section-title" style="font-size:1.5rem;">Current category status</h3>
+            <div data-focus-overview style="margin-top:.75rem;"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="page-footer">
+    <div class="container" style="display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;">
+      <span>Eventra Focus OS</span>
+      <span>© <span data-year></span> Eventra.</span>
+    </div>
+  </footer>
+
+  <script src="js/main.js?v=20260325-08"></script>
+</body>
+
+</html>

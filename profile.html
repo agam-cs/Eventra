@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Eventra | Profile</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <script>
+    try {
+      const savedTheme = localStorage.getItem("eventra_theme");
+      if (savedTheme === "dark" || savedTheme === "light") {
+        document.documentElement.setAttribute("data-theme", savedTheme);
+      } else {
+        document.documentElement.setAttribute("data-theme", "light");
+      }
+    } catch (_) {
+    }
+  </script>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&amp;family=DM+Sans:wght@300;400;500;600;700&amp;family=Fraunces:wght@400;600;700&amp;family=Inter:wght@400;500;600;700;800&amp;family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&amp;display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css?v=20260325-08">
+</head>
+
+<body data-page="profile">
+  <nav class="navbar-shell" data-navbar>
+    <div class="container nav-inner">
+      <a class="brand-mark" href="index.html">Even<span>tra</span></a>
+      <div class="nav-actions">
+        <div class="nav-points" data-nav-points>0 pts</div>
+        <button class="theme-toggle" type="button" data-theme-toggle aria-label="Toggle theme">
+          <span class="theme-icon" data-theme-icon>☀</span>
+          <span class="theme-label" data-theme-label>Light</span>
+        </button>
+        <a class="nav-profile-link" data-page-link="profile" href="profile.html" aria-label="Open profile">
+          <span aria-hidden="true">👤</span>
+        </a>
+        <button class="navbar-toggler" type="button" aria-label="Menu">☰</button>
+      </div>
+      <ul class="navbar-nav">
+        <li><a class="nav-link" data-page-link="home" href="index.html">Home</a></li>
+        <li><a class="nav-link" data-page-link="workflow" href="workflow.html">Workflow</a></li>
+        <li><a class="nav-link" data-page-link="features" href="features.html">Features</a></li>
+        <li class="nav-mega" data-nav-mega>
+          <a class="nav-link" data-page-link="tracker" href="tracker.html">Tracker</a>
+          <button class="nav-mega-toggle" type="button" data-nav-mega-toggle aria-label="Tracker shortcuts">▾</button>
+          <div class="nav-mega-panel">
+            <a class="nav-mega-link" href="tracker.html" data-nav-shortcut="today">Today board</a>
+            <a class="nav-mega-link" href="tracker.html" data-nav-shortcut="upcoming">Upcoming queue</a>
+            <a class="nav-mega-link" href="tracker.html" data-nav-shortcut="event">Quick add event</a>
+            <a class="nav-mega-link" href="tracker.html" data-nav-shortcut="note">Quick add note</a>
+          </div>
+        </li>
+        <li><a class="nav-link nav-pill" data-page-link="contact" href="contact.html">About</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main>
+    <section class="section-shell" style="padding-top:7.7rem;">
+      <div class="container" data-global-alert-slot></div>
+    </section>
+
+    <section class="section-shell pt-0">
+      <div class="container" data-animate>
+        <div class="profile-shell">
+          <div class="profile-top-strip">
+            <h1 class="section-title profile-main-title">Profile</h1>
+          </div>
+          <div class="site-grid-4 profile-stats-grid" style="margin-top:.85rem;">
+            <article class="profile-stat-card"><small>Total points</small><strong data-profile-total-points>0</strong>
+            </article>
+            <article class="profile-stat-card"><small>Total sessions</small><strong
+                data-profile-total-sessions>0</strong></article>
+            <article class="profile-stat-card"><small>Focus minutes</small><strong data-profile-focus-minutes>0</strong>
+            </article>
+            <article class="profile-stat-card"><small>Completion rate</small><strong
+                data-profile-completion-rate>0%</strong></article>
+          </div>
+
+          <div class="profile-heat-shell" style="margin-top:.85rem;">
+            <div class="profile-heatmap" data-profile-heatmap></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-shell pt-0">
+      <div class="container site-grid-2" style="align-items:start;">
+        <div class="profile-shell" data-animate="left">
+          <p class="section-label">Account</p>
+          <h3 class="section-title auth-title">Access</h3>
+          <div class="hero-actions" style="margin-top:1rem;">
+            <a href="index.html" class="btn btn-soft btn-forest">Open Home Access</a>
+            <a href="tracker.html" class="btn btn-soft btn-outline-soft">Open Tracker</a>
+          </div>
+        </div>
+
+        <div class="profile-shell" data-animate="right">
+          <p class="section-label">Identity</p>
+          <h3 class="section-title" style="font-size:1.4rem;">Account snapshot</h3>
+          <div class="profile-basic-grid" style="margin-top:.7rem;">
+            <article><small>Name</small><strong data-profile-name>Guest User</strong></article>
+            <article><small>Email</small><strong data-profile-email>Not signed in</strong></article>
+            <article><small>Events saved</small><strong data-profile-events>0</strong></article>
+            <article><small>Tasks saved</small><strong data-profile-tasks>0</strong></article>
+            <article><small>Notes saved</small><strong data-profile-notes>0</strong></article>
+            <article><small>Account status</small><strong data-profile-auth-state>Logged out</strong></article>
+          </div>
+
+          <div class="focus-runtime-card" style="margin-top:.8rem;">
+            <p class="section-label">Plant categories</p>
+            <div data-focus-overview></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="page-footer">
+    <div class="container" style="display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;">
+      <span>Eventra Focus OS</span>
+      <span>© <span data-year></span> Eventra.</span>
+    </div>
+  </footer>
+
+  <script src="js/main.js?v=20260325-08"></script>
+</body>
+
+</html>

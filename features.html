@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Eventra | Features</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <script>
+    try {
+      const savedTheme = localStorage.getItem("eventra_theme");
+      if (savedTheme === "dark" || savedTheme === "light") {
+        document.documentElement.setAttribute("data-theme", savedTheme);
+      } else {
+        document.documentElement.setAttribute("data-theme", "light");
+      }
+    } catch (_) {
+    }
+  </script>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&amp;family=DM+Sans:wght@300;400;500;600;700&amp;family=Fraunces:wght@400;600;700&amp;family=Inter:wght@400;500;600;700;800&amp;family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&amp;display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css?v=20260325-08">
+</head>
+
+<body data-page="features">
+  <nav class="navbar-shell" data-navbar>
+    <div class="container nav-inner">
+      <a class="brand-mark" href="index.html">Even<span>tra</span></a>
+      <div class="nav-actions">
+        <div class="nav-points" data-nav-points>0 pts</div>
+        <button class="theme-toggle" type="button" data-theme-toggle aria-label="Toggle theme">
+          <span class="theme-icon" data-theme-icon>☀</span>
+          <span class="theme-label" data-theme-label>Light</span>
+        </button>
+        <a class="nav-profile-link" data-page-link="profile" href="profile.html" aria-label="Open profile">
+          <span aria-hidden="true">👤</span>
+        </a>
+        <button class="navbar-toggler" type="button" aria-label="Menu">☰</button>
+      </div>
+      <ul class="navbar-nav">
+        <li><a class="nav-link" data-page-link="home" href="index.html">Home</a></li>
+        <li><a class="nav-link" data-page-link="workflow" href="workflow.html">Workflow</a></li>
+        <li><a class="nav-link" data-page-link="features" href="features.html">Features</a></li>
+        <li class="nav-mega" data-nav-mega>
+          <a class="nav-link" data-page-link="tracker" href="tracker.html">Tracker</a>
+          <button class="nav-mega-toggle" type="button" data-nav-mega-toggle aria-label="Tracker shortcuts">▾</button>
+          <div class="nav-mega-panel">
+            <a class="nav-mega-link" href="tracker.html" data-nav-shortcut="today">Today board</a>
+            <a class="nav-mega-link" href="tracker.html" data-nav-shortcut="upcoming">Upcoming queue</a>
+            <a class="nav-mega-link" href="tracker.html" data-nav-shortcut="event">Quick add event</a>
+            <a class="nav-mega-link" href="tracker.html" data-nav-shortcut="note">Quick add note</a>
+          </div>
+        </li>
+        <li><a class="nav-link nav-pill" data-page-link="contact" href="contact.html">About</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main>
+    <section class="page-hero">
+      <div class="gradient-orb orb-1"></div>
+      <div class="container">
+        <div class="feature-hero-copy" data-animate="left">
+          <span class="hero-chip">🌱 Focus Garden</span>
+          <h1 class="hero-headline">Run focused sessions and <span class="accent">grow your plants</span></h1>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-shell pt-0">
+      <div class="container" data-global-alert-slot></div>
+    </section>
+
+    <section class="section-shell pt-0">
+      <div class="container" data-animate>
+        <div class="focus-lab focus-canvas-lab" data-focus-garden>
+          <div class="focus-lab-header">
+            <p class="section-label">Session Engine</p>
+            <h2 class="section-title" style="font-size:clamp(1.5rem,3vw,2.2rem);">Timer, points, and plant health stay in sync</h2>
+          </div>
+
+          <div class="site-grid-2 focus-canvas-grid" style="align-items:start;">
+            <div class="focus-control-panel">
+              <label class="form-label" for="focusCategory">Session Category</label>
+              <select id="focusCategory" class="form-select" data-focus-category>
+                <option value="study" selected>Study</option>
+                <option value="meditate">Meditation</option>
+                <option value="breathe">Breathe</option>
+                <option value="focus">Focus</option>
+                <option value="exercise">Exercise</option>
+              </select>
+
+              <p class="form-label" style="margin-top:.9rem;">Quick Duration</p>
+              <div class="focus-preset-row">
+                <button type="button" class="btn btn-sm btn-outline-soft active" data-focus-preset="5">5m</button>
+                <button type="button" class="btn btn-sm btn-outline-soft" data-focus-preset="10">10m</button>
+                <button type="button" class="btn btn-sm btn-outline-soft" data-focus-preset="15">15m</button>
+                <button type="button" class="btn btn-sm btn-outline-soft" data-focus-preset="20">20m</button>
+                <button type="button" class="btn btn-sm btn-outline-soft" data-focus-preset="25">25m</button>
+                <button type="button" class="btn btn-sm btn-outline-soft" data-focus-preset="50">50m</button>
+              </div>
+
+              <div style="display:flex;gap:.5rem;margin-top:.9rem;">
+                <input class="form-control" type="number" min="1" max="180" step="1" placeholder="Custom min"
+                  data-focus-custom>
+                <button type="button" class="btn btn-outline-soft" data-focus-apply-custom>Set</button>
+              </div>
+
+              <div class="focus-timer-readout" data-focus-timer-display>25:00</div>
+              <p class="section-copy" data-focus-status style="margin-top:.45rem;font-size:.9rem;">Ready to start
+                session.</p>
+
+              <div class="focus-action-row" style="margin-top:.7rem;">
+                <button type="button" class="btn btn-soft btn-forest" data-focus-action="start">Start</button>
+                <button type="button" class="btn btn-soft btn-outline-soft" data-focus-action="pause">Pause</button>
+                <button type="button" class="btn btn-soft btn-outline-soft" data-focus-action="resume">Resume</button>
+                <button type="button" class="btn btn-soft btn-outline-soft" data-focus-action="reset">Reset</button>
+                <button type="button" class="btn btn-soft btn-outline-soft"
+                  data-focus-action="complete">Complete</button>
+              </div>
+            </div>
+
+            <div class="focus-stage-panel">
+              <div class="focus-canvas-stage" data-focus-canvas-stage>
+                <canvas class="focus-canvas" data-focus-canvas width="980" height="460"
+                  aria-label="Growing tree animation"></canvas>
+                <div class="focus-stage-overlay">
+                  <span class="focus-stage-badge" data-focus-stage-label>Seed</span>
+                  <strong data-focus-stage-category>Study</strong>
+                  <p data-focus-canvas-message>Complete a session to start growth.</p>
+                </div>
+              </div>
+
+              <div class="focus-canvas-stats">
+                <article class="focus-stat"><small>Health</small><strong data-focus-stage-health>100%</strong></article>
+                <article class="focus-stat"><small>Days to death</small><strong data-focus-stage-days>7</strong>
+                </article>
+                <article class="focus-stat"><small>Points</small><strong data-focus-stage-points>0</strong></article>
+                <article class="focus-stat"><small>Sessions</small><strong data-focus-stage-sessions>0</strong>
+                </article>
+              </div>
+
+              <div class="focus-category-strip" data-focus-category-strip></div>
+            </div>
+          </div>
+
+          <div class="focus-heatmap-shell">
+            <div class="focus-heatmap" data-focus-heatmap></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="page-footer">
+    <div class="container" style="display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;">
+      <span>Eventra Focus OS</span>
+      <span>© <span data-year></span> Eventra.</span>
+    </div>
+  </footer>
+
+  <script src="js/main.js?v=20260325-08"></script>
+</body>
+
+</html>

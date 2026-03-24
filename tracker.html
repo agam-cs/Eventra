@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Eventra | Tracker</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <script>
+    try {
+      const savedTheme = localStorage.getItem("eventra_theme");
+      if (savedTheme === "dark" || savedTheme === "light") {
+        document.documentElement.setAttribute("data-theme", savedTheme);
+      } else {
+        document.documentElement.setAttribute("data-theme", "light");
+      }
+    } catch (_) {
+    }
+  </script>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&amp;family=DM+Sans:wght@300;400;500;600;700&amp;family=Fraunces:wght@400;600;700&amp;family=Inter:wght@400;500;600;700;800&amp;family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&amp;display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css?v=20260325-08">
+</head>
+
+<body data-page="tracker">
+  <nav class="navbar-shell" data-navbar>
+    <div class="container nav-inner">
+      <a class="brand-mark" href="index.html">Even<span>tra</span></a>
+      <div class="nav-actions">
+        <div class="nav-points" data-nav-points>0 pts</div>
+        <button class="theme-toggle" type="button" data-theme-toggle aria-label="Toggle theme">
+          <span class="theme-icon" data-theme-icon>☀</span>
+          <span class="theme-label" data-theme-label>Light</span>
+        </button>
+        <a class="nav-profile-link" data-page-link="profile" href="profile.html" aria-label="Open profile">
+          <span aria-hidden="true">👤</span>
+        </a>
+        <button class="navbar-toggler" type="button" aria-label="Menu">☰</button>
+      </div>
+      <ul class="navbar-nav">
+        <li><a class="nav-link" data-page-link="home" href="index.html">Home</a></li>
+        <li><a class="nav-link" data-page-link="workflow" href="workflow.html">Workflow</a></li>
+        <li><a class="nav-link" data-page-link="features" href="features.html">Features</a></li>
+        <li class="nav-mega" data-nav-mega>
+          <a class="nav-link" data-page-link="tracker" href="tracker.html">Tracker</a>
+          <button class="nav-mega-toggle" type="button" data-nav-mega-toggle aria-label="Tracker shortcuts">▾</button>
+          <div class="nav-mega-panel">
+            <a class="nav-mega-link" href="tracker.html" data-nav-shortcut="today">Today board</a>
+            <a class="nav-mega-link" href="tracker.html" data-nav-shortcut="upcoming">Upcoming queue</a>
+            <a class="nav-mega-link" href="tracker.html" data-nav-shortcut="event">Quick add event</a>
+            <a class="nav-mega-link" href="tracker.html" data-nav-shortcut="note">Quick add note</a>
+          </div>
+        </li>
+        <li><a class="nav-link nav-pill" data-page-link="contact" href="contact.html">About</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main>
+    <section class="page-hero tracker-hero-compact">
+      <div class="gradient-orb orb-1"></div>
+      <div class="container">
+        <div data-animate="left">
+          <span class="hero-chip">📌 Tracker</span>
+          <h1 class="hero-headline">Plan your day from one board</h1>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-shell pt-0 tracker-alert-slot">
+      <div class="container" data-global-alert-slot></div>
+    </section>
+
+    <section class="section-shell pt-0 tracker-main-shell">
+      <div class="container" data-animate>
+        <div class="tracker-command-shell" style="margin-bottom:1rem;">
+          <div class="tracker-command-left">
+            <p class="section-label">Quick Actions</p>
+          </div>
+          <div class="tracker-command-right">
+            <button type="button" class="btn btn-soft btn-forest" data-quick-action="today">Today</button>
+            <button type="button" class="btn btn-outline-soft" data-quick-action="event">Add Event</button>
+            <button type="button" class="btn btn-outline-soft" data-quick-action="note">Add Note</button>
+            <button type="button" class="btn btn-outline-soft" data-quick-action="clear">Reset View</button>
+          </div>
+        </div>
+
+        <div class="site-grid-2" style="align-items:start;">
+          <div>
+            <article class="soft-card" style="margin-bottom:1rem;">
+              <p class="section-label">Add Event</p>
+              <form data-event-form>
+                <div style="margin-bottom:.7rem;">
+                  <label class="form-label" for="eventTitle">Title</label>
+                  <input id="eventTitle" name="title" class="form-control" type="text" required>
+                </div>
+                <div style="margin-bottom:.7rem;">
+                  <label class="form-label" for="eventDescription">Description</label>
+                  <textarea id="eventDescription" name="description" class="form-control" rows="2"></textarea>
+                </div>
+                <div class="site-grid-2" style="gap:.6rem;">
+                  <div>
+                    <label class="form-label" for="eventShift">Shift</label>
+                    <select id="eventShift" name="shift" class="form-select">
+                      <option>Morning</option>
+                      <option>Afternoon</option>
+                      <option>Evening</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label class="form-label" for="eventDate">Date</label>
+                    <input id="eventDate" name="date" class="form-control" type="date" required>
+                  </div>
+                </div>
+                <div class="site-grid-2" style="gap:.6rem;margin-top:.6rem;">
+                  <div>
+                    <label class="form-label" for="startTime">Start</label>
+                    <input id="startTime" name="startTime" class="form-control" type="time" required>
+                  </div>
+                  <div>
+                    <label class="form-label" for="endTime">End</label>
+                    <input id="endTime" name="endTime" class="form-control" type="time" required>
+                  </div>
+                </div>
+                <div style="margin-top:.6rem;">
+                  <label class="form-label" for="reminderMinutes">Reminder (minutes before)</label>
+                  <input id="reminderMinutes" name="reminderMinutes" class="form-control" type="number" min="1"
+                    value="30" required>
+                </div>
+                <div style="margin-top:.8rem;">
+                  <button type="submit" class="btn btn-soft btn-forest">Save Event</button>
+                </div>
+              </form>
+            </article>
+
+            <article class="soft-card">
+              <p class="section-label">Add Note</p>
+              <form data-note-form>
+                <div style="margin-bottom:.7rem;">
+                  <label class="form-label" for="noteDate">Date</label>
+                  <input id="noteDate" name="date" class="form-control" type="date">
+                </div>
+                <div style="margin-bottom:.7rem;">
+                  <label class="form-label" for="noteContent">Note</label>
+                  <textarea id="noteContent" name="content" class="form-control" rows="3" required></textarea>
+                </div>
+                <label style="display:flex;align-items:center;gap:.45rem;margin-bottom:.8rem;">
+                  <input type="checkbox" name="pinned" value="on" class="form-check-input">
+                  <span class="section-copy" style="font-size:.86rem;">Pin</span>
+                </label>
+                <button type="submit" class="btn btn-outline-soft">Save Note</button>
+              </form>
+            </article>
+          </div>
+
+          <div>
+            <article class="soft-card calendar-shell" style="margin-bottom:1rem;">
+              <div class="calendar-head">
+                <button type="button" class="btn btn-sm btn-outline-soft" data-cal-prev>←</button>
+                <h3 class="section-title" style="font-size:1.2rem;" data-cal-label>Month</h3>
+                <button type="button" class="btn btn-sm btn-outline-soft" data-cal-next>→</button>
+              </div>
+              <div class="calendar-weekdays">
+                <span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span>
+              </div>
+              <div class="calendar-grid" data-calendar-grid></div>
+            </article>
+
+            <article class="soft-card" id="agenda" style="margin-bottom:1rem;">
+              <div style="display:flex;justify-content:space-between;align-items:end;gap:1rem;flex-wrap:wrap;">
+                <div>
+                  <p class="section-label">Agenda</p>
+                  <h3 class="section-title" style="font-size:1.35rem;" data-selected-date-label></h3>
+                </div>
+                <div class="tracker-filter-row">
+                  <button type="button" class="btn btn-sm btn-outline-soft active" data-filter="all">All</button>
+                  <button type="button" class="btn btn-sm btn-outline-soft" data-filter="today">Today</button>
+                  <button type="button" class="btn btn-sm btn-outline-soft" data-filter="upcoming">Upcoming</button>
+                  <button type="button" class="btn btn-sm btn-outline-soft" data-filter="completed">Completed</button>
+                </div>
+              </div>
+
+              <div class="site-grid-2" style="margin-top:.75rem;align-items:end;gap:.65rem;">
+                <div>
+                  <label class="form-label" for="shiftFilter">Shift Filter</label>
+                  <select id="shiftFilter" class="form-select" data-shift-filter>
+                    <option value="all">All shifts</option>
+                    <option value="Morning">Morning</option>
+                    <option value="Afternoon">Afternoon</option>
+                    <option value="Evening">Evening</option>
+                  </select>
+                </div>
+
+                <form data-task-form
+                  style="display:grid;grid-template-columns:1.3fr .9fr auto;gap:.5rem;align-items:end;">
+                  <div>
+                    <label class="form-label" for="taskTitle">Quick Task</label>
+                    <input id="taskTitle" name="title" class="form-control" type="text"
+                      placeholder="Add task to selected day" required>
+                  </div>
+                  <div>
+                    <label class="form-label" for="taskPriority">Priority</label>
+                    <select id="taskPriority" name="priority" class="form-select">
+                      <option>Normal</option>
+                      <option>High</option>
+                      <option>Low</option>
+                    </select>
+                  </div>
+                  <button type="submit" class="btn btn-outline-soft">Add</button>
+                </form>
+              </div>
+
+              <div class="agenda-list" data-agenda-list style="margin-top:.75rem;"></div>
+            </article>
+
+            <article class="soft-card">
+              <p class="section-label">Notes</p>
+              <div class="notes-list" data-notes-list></div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="page-footer">
+    <div class="container" style="display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;">
+      <span>Eventra Focus OS</span>
+      <span>© <span data-year></span> Eventra.</span>
+    </div>
+  </footer>
+
+  <script src="js/main.js?v=20260325-08"></script>
+</body>
+
+</html>

@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Eventra | Focus OS for Events and Sessions</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <script>
+    try {
+      const savedTheme = localStorage.getItem("eventra_theme");
+      if (savedTheme === "dark" || savedTheme === "light") {
+        document.documentElement.setAttribute("data-theme", savedTheme);
+      } else {
+        document.documentElement.setAttribute("data-theme", "light");
+      }
+    } catch (_) {
+    }
+  </script>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&amp;family=DM+Sans:wght@300;400;500;600;700&amp;family=Fraunces:wght@400;600;700&amp;family=Inter:wght@400;500;600;700;800&amp;family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&amp;display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css?v=20260325-08">
+</head>
+
+<body data-page="home">
+  <nav class="navbar-shell" data-navbar>
+    <div class="container nav-inner">
+      <a class="brand-mark" href="index.html">Even<span>tra</span></a>
+      <div class="nav-actions">
+        <div class="nav-points" data-nav-points>0 pts</div>
+        <button class="theme-toggle" type="button" data-theme-toggle aria-label="Toggle theme">
+          <span class="theme-icon" data-theme-icon>☀</span>
+          <span class="theme-label" data-theme-label>Light</span>
+        </button>
+        <a class="nav-profile-link" data-page-link="profile" href="profile.html" aria-label="Open profile">
+          <span aria-hidden="true">👤</span>
+        </a>
+        <button class="navbar-toggler" type="button" aria-label="Menu">☰</button>
+      </div>
+      <ul class="navbar-nav">
+        <li><a class="nav-link" data-page-link="home" href="index.html">Home</a></li>
+        <li><a class="nav-link" data-page-link="workflow" href="workflow.html">Workflow</a></li>
+        <li><a class="nav-link" data-page-link="features" href="features.html">Features</a></li>
+        <li class="nav-mega" data-nav-mega>
+          <a class="nav-link" data-page-link="tracker" href="tracker.html">Tracker</a>
+          <button class="nav-mega-toggle" type="button" data-nav-mega-toggle aria-label="Tracker shortcuts">▾</button>
+          <div class="nav-mega-panel">
+            <a class="nav-mega-link" href="tracker.html" data-nav-shortcut="today">Today board</a>
+            <a class="nav-mega-link" href="tracker.html" data-nav-shortcut="upcoming">Upcoming queue</a>
+            <a class="nav-mega-link" href="tracker.html" data-nav-shortcut="event">Quick add event</a>
+            <a class="nav-mega-link" href="tracker.html" data-nav-shortcut="note">Quick add note</a>
+          </div>
+        </li>
+        <li><a class="nav-link nav-pill" data-page-link="contact" href="contact.html">About</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main>
+    <section class="page-hero home-auth-hero">
+      <div class="gradient-orb orb-1"></div>
+      <div class="gradient-orb orb-2"></div>
+      <div class="container">
+        <div class="site-grid-2 home-auth-grid" style="align-items:center;gap:2rem;">
+          <div data-animate="left">
+            <span class="hero-chip">✦ Eventra Workspace</span>
+            <h1 class="hero-headline">Plan your day and track real focus progress</h1>
+            <div class="hero-actions">
+              <a href="tracker.html" class="btn btn-soft btn-forest">Continue as Guest</a>
+              <a href="features.html" class="btn btn-soft btn-outline-soft">See Focus Garden</a>
+            </div>
+          </div>
+
+          <div data-animate="right">
+            <div class="home-auth-card">
+              <div data-home-auth-forms>
+                <div class="solution-switch" role="tablist" aria-label="Home auth mode">
+                  <button class="solution-switch-btn active" type="button" data-home-auth-target="login">Login</button>
+                  <button class="solution-switch-btn" type="button" data-home-auth-target="signup">Sign up</button>
+                </div>
+
+                <div class="d-none" data-home-auth-feedback style="margin-top:.7rem;"></div>
+
+                <form data-home-auth-panel="login" data-home-login-form style="margin-top:.7rem;display:grid;gap:.65rem;">
+                  <div>
+                    <label class="form-label" for="homeLoginEmail">Email</label>
+                    <input id="homeLoginEmail" name="email" type="email" autocomplete="email" class="form-control" required>
+                  </div>
+                  <div>
+                    <label class="form-label" for="homeLoginPassword">Password</label>
+                    <input id="homeLoginPassword" name="password" type="password" autocomplete="current-password" class="form-control" required>
+                  </div>
+                  <button type="submit" class="btn btn-soft btn-forest">Login</button>
+                </form>
+
+                <form data-home-auth-panel="signup" data-home-signup-form class="d-none"
+                  style="margin-top:.7rem;display:grid;gap:.65rem;">
+                  <div>
+                    <label class="form-label" for="homeSignupName">Full name</label>
+                    <input id="homeSignupName" name="name" minlength="2" maxlength="60" class="form-control" required>
+                  </div>
+                  <div>
+                    <label class="form-label" for="homeSignupEmail">Email</label>
+                    <input id="homeSignupEmail" name="email" type="email" autocomplete="email" class="form-control" required>
+                  </div>
+                  <div>
+                    <label class="form-label" for="homeSignupPassword">Password</label>
+                    <input id="homeSignupPassword" name="password" type="password" minlength="8"
+                      pattern="(?=.*[a-z])(?=.*[A-Z])(?=.*\d).{8,}" class="form-control"
+                      autocomplete="new-password"
+                      title="At least 8 characters with uppercase, lowercase, and a number." required>
+                  </div>
+                  <button type="submit" class="btn btn-soft btn-outline-soft">Create account</button>
+                </form>
+              </div>
+
+              <div class="home-auth-signed d-none" data-home-auth-signed>
+                <p class="section-label">Signed In</p>
+                <h3 class="section-title" style="font-size:1.55rem;line-height:1.08;">Welcome, <span data-home-auth-name>User</span></h3>
+                <p class="section-copy" data-home-auth-email>you@example.com</p>
+                <p class="section-copy" data-home-auth-session-msg style="margin-top:.15rem;">You are logged in.</p>
+                <div class="hero-actions" style="margin-top:.85rem;">
+                  <a href="tracker.html" class="btn btn-soft btn-forest">Open Tracker</a>
+                  <a href="profile.html" class="btn btn-soft btn-outline-soft">Open Profile</a>
+                  <button type="button" class="btn btn-soft btn-outline-soft" data-home-logout>Log out</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-shell pt-0">
+      <div class="container" data-global-alert-slot></div>
+    </section>
+
+    <section class="section-shell">
+      <div class="container">
+        <div data-animate>
+          <p class="section-label">Core Tools</p>
+          <h2 class="section-title" style="font-size:clamp(1.8rem,4vw,3rem);">Everything needed to capture, execute, and review</h2>
+        </div>
+
+        <div class="site-grid-3" style="margin-top:1.2rem;">
+          <article class="soft-card delay-1" data-animate>
+            <div class="icon-badge green">📅</div>
+            <h3 class="card-title-mini">Smart Tracker</h3>
+          </article>
+          <article class="soft-card delay-2" data-animate>
+            <div class="icon-badge rose">🌿</div>
+            <h3 class="card-title-mini">Plant Lifecycle</h3>
+          </article>
+          <article class="soft-card delay-3" data-animate>
+            <div class="icon-badge beige">⚡</div>
+            <h3 class="card-title-mini">Live Alerts</h3>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-shell pt-0">
+      <div class="container" data-animate>
+        <div class="callout-band">
+          <h2 class="section-title" style="font-size:clamp(1.8rem,3.6vw,2.9rem);margin-top:.35rem;">Run one real session and watch progress update instantly.</h2>
+          <div class="hero-actions" style="margin-top:1.1rem;">
+            <a href="features.html" class="btn btn-soft btn-forest">Launch Focus Garden</a>
+            <a href="tracker.html" class="btn btn-soft btn-outline-light">Open Tracker</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="page-footer">
+    <div class="container" style="display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;">
+      <span>Eventra Focus OS</span>
+      <span>© <span data-year></span> Eventra.</span>
+    </div>
+  </footer>
+
+  <script src="js/main.js?v=20260325-08"></script>
+</body>
+
+</html>
